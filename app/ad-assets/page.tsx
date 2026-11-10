@@ -17,6 +17,12 @@ const files = [
   'san_diego-4x5-music.mp4',
   'sf_peninsula-cover.jpg',
   'san_diego-cover.jpg',
+  'sf_peninsula-pov-9x16.mp4',
+  'sf_peninsula-pov-4x5.mp4',
+  'sf_peninsula-pov-cover.jpg',
+  'san_diego-pov-9x16.mp4',
+  'san_diego-pov-4x5.mp4',
+  'san_diego-pov-cover.jpg',
 ]
 
 export default function AdAssetsPage() {
