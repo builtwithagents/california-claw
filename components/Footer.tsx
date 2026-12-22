@@ -2,6 +2,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import logo from '@/public/california-claw-logo.jpg'
 import { counties } from '@/lib/counties'
+import { venueHref, venueTypes } from '@/lib/venueTypes'
 
 const quickLinks = [
   { label: 'Home', href: '/' },
@@ -12,12 +13,12 @@ const quickLinks = [
   { label: 'Blog', href: '/blog' },
 ]
 
+// The general guides, then one landing page per kind of business.
 const placementLinks = [
   { label: 'How Placement Works', href: '/blog/free-claw-machine-for-your-business-how-it-works' },
   { label: 'Placement vs. Buying', href: '/blog/free-claw-machine-vs-buying-vs-renting' },
-  { label: 'For Laundromats', href: '/blog/free-claw-machine-in-your-laundromat' },
-  { label: 'For Restaurants', href: '/blog/free-claw-machine-for-your-restaurant' },
-  { label: 'For Boba Shops', href: '/blog/free-claw-machine-for-your-boba-shop' },
+  ...venueTypes.map((v) => ({ label: v.name, href: venueHref(v) })),
+  { label: 'All business types', href: '/free-claw-machine' },
 ]
 
 const legalLinks = [
