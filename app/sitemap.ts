@@ -2,6 +2,7 @@ import { MetadataRoute } from 'next'
 import { counties } from '@/lib/counties'
 import { rentalCities } from '@/lib/rentalCities'
 import { posts } from '@/lib/posts'
+import { venueHref, venueTypes } from '@/lib/venueTypes'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = 'https://californiaclaw.com'
@@ -15,6 +16,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const rentalCityRoutes = rentalCities.map((c) => ({
     url: `${base}/rent-a-claw-machine/${c.slug}`,
+    lastModified: new Date(),
+    changeFrequency: 'monthly' as const,
+    priority: 0.9,
+  }))
+
+  const venueRoutes = venueTypes.map((v) => ({
+    url: `${base}${venueHref(v)}`,
     lastModified: new Date(),
     changeFrequency: 'monthly' as const,
     priority: 0.9,
@@ -47,6 +55,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: `${base}/free-claw-machine`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
+    {
       url: `${base}/book-an-event`,
       lastModified: new Date(),
       changeFrequency: 'monthly',
@@ -70,6 +84,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 0.7,
     },
+    ...venueRoutes,
     ...rentalCityRoutes,
     ...countyRoutes,
     ...postRoutes,

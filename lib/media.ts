@@ -2,9 +2,12 @@ import type { StaticImageData } from 'next/image'
 import cityView from '@/public/media/city-view.jpg'
 import cityView2 from '@/public/media/city-view-2.jpg'
 import dinerArcade from '@/public/media/diner-arcade.jpg'
+import dinerClose from '@/public/media/diner-close.jpg'
 import dinerCorner from '@/public/media/diner-corner.jpg'
 import pizzeriaCorner from '@/public/media/pizzeria-corner.jpg'
+import pizzeriaPlush from '@/public/media/pizzeria-plush.jpg'
 import pizzeriaWide from '@/public/media/pizzeria-wide.jpg'
+import plushDiner from '@/public/media/plush-diner.jpg'
 import waterfallElephant from '@/public/media/waterfall-elephant.jpg'
 import windowCafe from '@/public/media/window-cafe.jpg'
 import windowCafeTall from '@/public/media/window-cafe-tall.jpg'
@@ -68,6 +71,42 @@ export const eventPhotos = {
     alt: 'A purple-lit claw machine by a window, an orange plush and a white bunny in the display box on top',
   },
 }
+
+/**
+ * Photos for the venue-type pages, by name, so each page can pick the shots
+ * that suit it. Same rule as above: compact cabinets only, and captions say
+ * only what is in frame, never which business a photo was taken in.
+ */
+export const venuePhotos = {
+  pizzeriaWide: machinePhotos[0],
+  windowCafeTall: machinePhotos[1],
+  cityView: machinePhotos[2],
+  dinerCorner: machinePhotos[3],
+  waterfallElephant: machinePhotos[4],
+  pizzeriaCorner: machinePhotos[5],
+  cityView2: {
+    src: cityView2,
+    alt: 'A purple-lit California Claw machine by a window, an orange plush and a white bunny in the display box on top',
+  },
+  windowCafe: {
+    src: windowCafe,
+    alt: 'A purple-lit California Claw machine by a café window, two axolotl plushies on top',
+  },
+  dinerClose: {
+    src: dinerClose,
+    alt: 'A green-lit California Claw machine in a diner, an elephant and an axolotl plush in the display box on top',
+  },
+  pizzeriaPlush: {
+    src: pizzeriaPlush,
+    alt: 'Inside a California Claw machine: pizza-slice and boba-cup plushies piled against the glass',
+  },
+  plushDiner: {
+    src: plushDiner,
+    alt: 'Inside a California Claw machine: pandas, a green avocado plush, and a bunch of grapes in a heap',
+  },
+} satisfies Record<string, Photo>
+
+export type VenuePhotoName = keyof typeof venuePhotos
 
 export function pick<T>(list: T[], index: number): T {
   return list[((index % list.length) + list.length) % list.length]
