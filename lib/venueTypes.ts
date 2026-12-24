@@ -1,4 +1,7 @@
 import type { VenuePhotoName } from '@/lib/media'
+import { venuesBatchA } from '@/lib/venues/batch-a'
+import { venuesBatchB } from '@/lib/venues/batch-b'
+import { venuesBatchC } from '@/lib/venues/batch-c'
 
 /**
  * Venue-type landing pages under /free-claw-machine/<slug>: one service page
@@ -41,7 +44,8 @@ export type VenueType = {
   faqs: VenueFaq[]
 }
 
-export const venueTypes: VenueType[] = [
+/** The first seven, written here. The rest live in lib/venues/. */
+const coreVenueTypes: VenueType[] = [
   {
     slug: 'boba-shops',
     name: 'Boba shops',
@@ -429,6 +433,13 @@ export const venueTypes: VenueType[] = [
   },
 ]
 
+export const venueTypes: VenueType[] = [
+  ...coreVenueTypes,
+  ...venuesBatchA,
+  ...venuesBatchB,
+  ...venuesBatchC,
+]
+
 /** Questions every venue-type page answers, worded for that kind of business. */
 export function sharedFaqs(v: VenueType): VenueFaq[] {
   return [
@@ -453,6 +464,16 @@ export function sharedFaqs(v: VenueType): VenueFaq[] {
 
 export function getVenueType(slug: string): VenueType | undefined {
   return venueTypes.find((v) => v.slug === slug)
+}
+
+/**
+ * A few other venue types to link from a venue page: the ones that follow it
+ * in the list, wrapping round. Every page links on to different neighbours, so
+ * all of them get links without each page carrying the whole list.
+ */
+export function nearbyVenueTypes(slug: string, limit: number): VenueType[] {
+  const i = venueTypes.findIndex((v) => v.slug === slug)
+  return [...venueTypes.slice(i + 1), ...venueTypes.slice(0, Math.max(i, 0))].slice(0, limit)
 }
 
 export const venueHref = (v: VenueType) => `/free-claw-machine/${v.slug}`

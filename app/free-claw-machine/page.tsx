@@ -12,7 +12,7 @@ import ContactSection from '@/components/ContactSection'
 export const metadata: Metadata = {
   title: 'Free Claw Machines by Type of Business — California Claw',
   description:
-    'Free claw machine placement for boba shops, taco shops, pizza places, laundromats, diners, hotels, and family restaurants across the San Francisco Bay Area and San Diego.',
+    'Free claw machine placement for restaurants, boba shops, laundromats, pizza places, hotels, auto shops, and more across the San Francisco Bay Area and San Diego.',
   alternates: { canonical: '/free-claw-machine' },
 }
 
@@ -40,18 +40,20 @@ export default function FreeClawMachineHub() {
               Request a free machine
               <ArrowRight className="w-5 h-5" />
             </Link>
-            <HeroLink href="/service-areas">See service areas</HeroLink>
+            <HeroLink href="/fit-check">Check if you’re a good fit</HeroLink>
           </>
         }
       />
 
       <section className="section-padding bg-white">
-        <div className="max-w-6xl mx-auto grid lg:grid-cols-[minmax(0,380px)_1fr] gap-10 lg:gap-16 items-start">
+        <div className="max-w-6xl mx-auto">
           <SectionHeading
             title="Pick your kind of business."
             lede="Each page covers why a machine works there, where it goes, and the questions owners ask."
+            className="mb-10"
           />
           <LinkRows
+            columns
             rows={venueTypes.map((v) => ({ href: venueHref(v), title: v.name, note: v.note }))}
           />
         </div>

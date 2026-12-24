@@ -2,6 +2,7 @@ import Image from 'next/image'
 import type { ReactNode } from 'react'
 import RequestForm from '@/components/RequestForm'
 import { eventPhotos } from '@/lib/media'
+import { venueTypes } from '@/lib/venueTypes'
 
 /** Rental booking form over a darkened photo, matching the homepage contact. */
 export default function BookingSection({
@@ -53,7 +54,11 @@ export default function BookingSection({
         </div>
 
         <div className="lg:mr-[10px]">
-          <RequestForm defaultType="event" defaultCity={defaultCity} />
+          <RequestForm
+            defaultType="event"
+            defaultCity={defaultCity}
+            venueOptions={venueTypes.map((v) => v.name)}
+          />
         </div>
       </div>
     </section>

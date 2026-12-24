@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import RequestForm from '@/components/RequestForm'
 import { machinePhotos } from '@/lib/media'
+import { venueTypes } from '@/lib/venueTypes'
 
 type Kind = 'machine' | 'event'
 
@@ -113,7 +114,7 @@ export default function ContactPage({ kind }: { kind: Kind }) {
           </div>
 
           <div className="lg:mr-[10px]">
-            <RequestForm defaultType={kind} />
+            <RequestForm defaultType={kind} venueOptions={venueTypes.map((v) => v.name)} />
           </div>
         </div>
       </section>

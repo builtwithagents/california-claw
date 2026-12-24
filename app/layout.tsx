@@ -4,6 +4,7 @@ import './globals.css'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import Analytics from '@/components/Analytics'
+import AttributionCapture from '@/components/AttributionCapture'
 
 const figtree = Figtree({ subsets: ['latin'], variable: '--font-body' })
 const baloo = Baloo_2({ subsets: ['latin'], variable: '--font-baloo', weight: ['700', '800'] })
@@ -76,6 +77,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main>{children}</main>
         <Footer />
         <Analytics />
+        <AttributionCapture />
       </body>
     </html>
   )

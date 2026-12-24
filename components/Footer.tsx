@@ -11,13 +11,16 @@ const quickLinks = [
   { label: 'Service areas', href: '/service-areas' },
   { label: 'About us', href: '/about' },
   { label: 'Blog', href: '/blog' },
+  { label: 'Report a machine problem', href: '/help' },
 ]
 
-// The general guides, then one landing page per kind of business.
+// The general guides, then the kinds of business we place in most. The hub
+// page lists the rest.
 const placementLinks = [
   { label: 'How Placement Works', href: '/blog/free-claw-machine-for-your-business-how-it-works' },
   { label: 'Placement vs. Buying', href: '/blog/free-claw-machine-vs-buying-vs-renting' },
-  ...venueTypes.map((v) => ({ label: v.name, href: venueHref(v) })),
+  { label: 'Is My Business a Good Fit?', href: '/fit-check' },
+  ...venueTypes.slice(0, 7).map((v) => ({ label: v.name, href: venueHref(v) })),
   { label: 'All business types', href: '/free-claw-machine' },
 ]
 

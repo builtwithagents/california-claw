@@ -6,7 +6,8 @@ import { ArrowRight } from 'lucide-react'
 import { counties } from '@/lib/counties'
 import { getPostBySlug } from '@/lib/posts'
 import { clips, venuePhotos } from '@/lib/media'
-import { getVenueType, sharedFaqs, venueHref, venueTypes } from '@/lib/venueTypes'
+import { getVenueType, nearbyVenueTypes, sharedFaqs, venueHref, venueTypes } from '@/lib/venueTypes'
+import { hasRegionalNotes, regions, venueRegionHref } from '@/lib/venueRegions'
 import PageHero, { HeroLink } from '@/components/PageHero'
 import SectionHeading from '@/components/SectionHeading'
 import FaqList from '@/components/FaqList'
@@ -63,9 +64,17 @@ export default async function VenueTypePage({ params }: Props) {
     ...counties.filter((c) => !venue.counties.includes(c.slug)),
   ].map((c) => ({ href: `/${c.slug}`, title: c.name, note: c.city }))
 
-  const otherVenues = venueTypes
-    .filter((v) => v.slug !== venue.slug)
-    .map((v) => ({ href: venueHref(v), title: v.name, note: v.note }))
+  const regionRows = hasRegionalNotes(venue.slug)
+    ? regions.map((r) => ({
+        href: venueRegionHref(venue.slug, r.slug),
+        title: `${venue.name} in ${r.inSentence}`,
+      }))
+    : []
+
+  const otherVenues = [
+    ...nearbyVenueTypes(venue.slug, 6).map((v) => ({ href: venueHref(v), title: v.name, note: v.note })),
+    { href: '/free-claw-machine', title: 'See every kind of business' },
+  ]
 
   const steps = [
     {
@@ -146,7 +155,7 @@ export default async function VenueTypePage({ params }: Props) {
               Request a free machine
               <ArrowRight className="w-5 h-5" />
             </Link>
-            <HeroLink href="#contact">Or ask us a question</HeroLink>
+            <HeroLink href="/fit-check">Check if you’re a good fit</HeroLink>
           </>
         }
       />
@@ -256,7 +265,7 @@ export default async function VenueTypePage({ params }: Props) {
         <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-14 lg:gap-16 items-start">
           <div>
             <SectionHeading as="h2" title="Where we place machines." className="mb-8" />
-            <LinkRows rows={areaRows} />
+            <LinkRows rows={[...regionRows, ...areaRows]} />
           </div>
           <div>
             <SectionHeading as="h2" title="Other businesses we serve." className="mb-8" />
@@ -265,7 +274,7 @@ export default async function VenueTypePage({ params }: Props) {
         </div>
       </section>
 
-      <ContactSection />
+      <ContactSection venueType={venue.name} />
     </>
   )
 }

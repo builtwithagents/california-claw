@@ -1,3 +1,7 @@
+import { postsBatchA } from '@/lib/guides/batch-a'
+import { postsBatchB } from '@/lib/guides/batch-b'
+import { postsBatchC } from '@/lib/guides/batch-c'
+
 export type PostBlock =
   | { type: 'p'; text: string }
   | { type: 'h2'; text: string }
@@ -22,7 +26,8 @@ export type Post = {
   related?: string[]
 }
 
-export const posts: Post[] = [
+/** The original posts, written here. Later guides live in lib/guides/. */
+const corePosts: Post[] = [
   {
     slug: 'how-much-does-it-cost-to-rent-a-claw-machine',
     related: [
@@ -2114,6 +2119,8 @@ export const posts: Post[] = [
     ],
   },
 ]
+
+export const posts: Post[] = [...corePosts, ...postsBatchA, ...postsBatchB, ...postsBatchC]
 
 export type Audience = 'business' | 'event'
 
