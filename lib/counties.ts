@@ -241,7 +241,7 @@ export const counties: County[] = [
     description: 'Covering Walnut Creek, Concord, and communities throughout Contra Costa.',
     tagline: 'Family fun in the shadow of Mount Diablo.',
     intro:
-      'Spread across the rolling hills beneath Mount Diablo, Contra Costa is Bay Area suburbia at its best — walkable downtowns, big family restaurants, and shopping centers made for a weekend outing. A California Claw machine is a natural fit for the county\'s family-friendly rhythm.',
+      'Spread across the rolling hills beneath Mount Diablo, Contra Costa is San Francisco Bay Area suburbia at its best — walkable downtowns, big family restaurants, and shopping centers made for a weekend outing. A California Claw machine is a natural fit for the county\'s family-friendly rhythm.',
     localAngle:
       'Whether it\'s a Saturday at Broadway Plaza in Walnut Creek, a family dinner in Concord, or a rec-center afternoon in San Ramon, Contra Costa families are looking for easygoing fun. A claw machine delivers exactly that — a small thrill that keeps kids happy and gives your business a reason to be their favorite spot.',
     neighborhoods: [

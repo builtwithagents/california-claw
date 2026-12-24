@@ -3,6 +3,7 @@ import { counties } from '@/lib/counties'
 import { rentalCities } from '@/lib/rentalCities'
 import { posts } from '@/lib/posts'
 import { venueHref, venueTypes } from '@/lib/venueTypes'
+import { hasRegionalNotes, regions, venueRegionHref } from '@/lib/venueRegions'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = 'https://californiaclaw.com'
@@ -27,6 +28,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: 'monthly' as const,
     priority: 0.9,
   }))
+
+  const venueRegionRoutes = venueTypes
+    .filter((v) => hasRegionalNotes(v.slug))
+    .flatMap((v) =>
+      regions.map((r) => ({
+        url: `${base}${venueRegionHref(v.slug, r.slug)}`,
+        lastModified: new Date(),
+        changeFrequency: 'monthly' as const,
+        priority: 0.8,
+      }))
+    )
 
   const postRoutes = posts.map((p) => ({
     url: `${base}/blog/${p.slug}`,
@@ -84,7 +96,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 0.7,
     },
+    {
+      url: `${base}/fit-check`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: `${base}/help`,
+      lastModified: new Date(),
+      changeFrequency: 'yearly',
+      priority: 0.3,
+    },
     ...venueRoutes,
+    ...venueRegionRoutes,
     ...rentalCityRoutes,
     ...countyRoutes,
     ...postRoutes,

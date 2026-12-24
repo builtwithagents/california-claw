@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import RequestForm from '@/components/RequestForm'
 import dinerArcade from '@/public/media/diner-arcade.jpg'
+import { venueTypes } from '@/lib/venueTypes'
 
 const details = [
   { label: 'Call or text', value: '(510) 506-4159', href: 'tel:+15105064159' },
@@ -8,7 +9,12 @@ const details = [
   { label: 'Hours', value: 'Open daily, 9am–9pm' },
 ]
 
-export default function ContactSection() {
+export default function ContactSection({
+  venueType,
+}: {
+  /** Preselects the kind of business on pages written for one. */
+  venueType?: string
+}) {
   return (
     <section id="contact" className="relative section-padding bg-brand-navy-dark overflow-hidden">
       {/* Form over a darkened photo of a real placement */}
@@ -61,7 +67,11 @@ export default function ContactSection() {
           </div>
 
           <div className="mr-[10px]">
-            <RequestForm defaultType="machine" />
+            <RequestForm
+              defaultType="machine"
+              venueOptions={venueTypes.map((v) => v.name)}
+              defaultVenueType={venueType}
+            />
           </div>
         </div>
       </div>

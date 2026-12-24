@@ -17,7 +17,22 @@ const venuePages: { match: RegExp; slug: string }[] = [
   { match: /pizz/i, slug: 'pizza-places' },
   { match: /diner/i, slug: 'diners' },
   { match: /hotel|motel|\binns?\b/i, slug: 'hotels' },
-  { match: /family|ice cream|frozen yogurt|froyo/i, slug: 'family-restaurants' },
+  { match: /ice cream|frozen yogurt|froyo|gelato/i, slug: 'ice-cream-shops' },
+  { match: /donut|doughnut/i, slug: 'donut-shops' },
+  { match: /burger/i, slug: 'burger-joints' },
+  { match: /ramen|\bpho\b|noodle/i, slug: 'noodle-shops' },
+  { match: /hot ?pot|korean/i, slug: 'hot-pot-and-korean-bbq' },
+  { match: /brewer|taproom/i, slug: 'breweries' },
+  { match: /sports bar/i, slug: 'sports-bars' },
+  { match: /food hall|food court/i, slug: 'food-halls' },
+  { match: /grocer|market/i, slug: 'grocery-stores' },
+  { match: /auto|tire|mechanic/i, slug: 'auto-repair-shops' },
+  { match: /car wash/i, slug: 'car-washes' },
+  { match: /barber/i, slug: 'barbershops' },
+  { match: /salon/i, slug: 'salons' },
+  { match: /apartment|clubhouse/i, slug: 'apartment-communities' },
+  { match: /caf(e|é)|coffee/i, slug: 'coffee-shops' },
+  { match: /family/i, slug: 'family-restaurants' },
 ]
 
 const venueGuides: { match: RegExp; href: string; label: string }[] = [
