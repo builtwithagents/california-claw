@@ -7,6 +7,7 @@ import { existsSync } from 'node:fs'
 import { createServer } from 'node:net'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { isReleased, releaseDates } from '../lib/releases.ts'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 let base = process.env.BASE_URL
@@ -30,7 +31,8 @@ async function pool(items, fn, size = 8) {
 
 async function load(p) {
   if (pages.has(p)) return pages.get(p)
-  const res = await fetch(base + p)
+  // Not followed: a link to a held-back page must show up as a redirect.
+  const res = await fetch(base + p, { redirect: 'manual' })
   const page = { status: res.status, html: await res.text() }
   pages.set(p, page)
   return page
@@ -138,6 +140,28 @@ test('every internal link works', async () => {
     if (status !== 200) broken.push(`${href} (${status}), linked from ${from.get(href)}`)
   })
   assert.deepEqual(broken, [])
+})
+
+test('pages waiting for their release date are held back everywhere', async () => {
+  const waiting = Object.keys(releaseDates).filter((p) => !isReleased(p))
+  const listed = new Set(sitemap)
+  const llms = (await load('/llms.txt')).html
+  for (const p of waiting) {
+    assert.ok(!listed.has(p), `${p} is in the sitemap early`)
+    assert.ok(!llms.includes(`${p})`), `${p} is in llms.txt early`)
+    assert.equal((await load(p)).status, 307, p)
+  }
+  for (const p of Object.keys(releaseDates).filter((p) => isReleased(p))) {
+    assert.ok(listed.has(p), `${p} is due but missing from the sitemap`)
+  }
+})
+
+test('the removed region pages redirect to their business type', async () => {
+  for (const region of ['san-francisco-bay-area', 'san-diego']) {
+    const res = await fetch(`${base}/free-claw-machine/boba-shops/${region}`, { redirect: 'manual' })
+    assert.equal(res.status, 308)
+    assert.equal(new URL(res.headers.get('location'), base).pathname, '/free-claw-machine/boba-shops')
+  }
 })
 
 test('robots, llms.txt and 404', async () => {

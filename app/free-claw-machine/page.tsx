@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
-import { venueHref, venueTypes } from '@/lib/venueTypes'
+import { liveVenueTypes, venueHref } from '@/lib/venueTypes'
 import { venuePhotos } from '@/lib/media'
 import PageHero, { HeroLink } from '@/components/PageHero'
 import SectionHeading from '@/components/SectionHeading'
@@ -54,7 +54,7 @@ export default function FreeClawMachineHub() {
           />
           <LinkRows
             columns
-            rows={venueTypes.map((v) => ({ href: venueHref(v), title: v.name, note: v.note }))}
+            rows={liveVenueTypes().map((v) => ({ href: venueHref(v), title: v.name, note: v.note }))}
           />
         </div>
       </section>

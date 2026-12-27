@@ -1,12 +1,13 @@
 import { counties } from '@/lib/counties'
 import { getBusinessPosts, getEventPosts } from '@/lib/posts'
-import { venueHref, venueTypes } from '@/lib/venueTypes'
+import { liveVenueTypes, venueHref } from '@/lib/venueTypes'
 
 /**
  * A plain-text summary of the business for AI assistants, in the llms.txt
  * format. Built from the same data as the pages, so it never drifts.
  */
-export const dynamic = 'force-static'
+// Rendered per request, so a newly released page is listed the moment it is live.
+export const dynamic = 'force-dynamic'
 
 const base = 'https://californiaclaw.com'
 
@@ -38,7 +39,7 @@ ${[
   ].join('\n')}
 
 ## Free placement by type of business
-${venueTypes.map((v) => link(v.name, venueHref(v), v.note)).join('\n')}
+${liveVenueTypes().map((v) => link(v.name, venueHref(v), v.note)).join('\n')}
 
 ## Guides for business owners
 ${getBusinessPosts().map((p) => link(p.title, `/blog/${p.slug}`, p.excerpt)).join('\n')}

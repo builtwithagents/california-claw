@@ -1,3 +1,4 @@
+import { isReleased, releaseDates } from '@/lib/releases'
 import { postsBatchA } from '@/lib/guides/batch-a'
 import { postsBatchB } from '@/lib/guides/batch-b'
 import { postsBatchC } from '@/lib/guides/batch-c'
@@ -2120,7 +2121,23 @@ const corePosts: Post[] = [
   },
 ]
 
-export const posts: Post[] = [...corePosts, ...postsBatchA, ...postsBatchB, ...postsBatchC]
+/** A held-back guide is dated the day it goes live, not the day it was written. */
+function withReleaseDate(post: Post): Post {
+  const date = releaseDates[`/blog/${post.slug}`]
+  if (!date) return post
+  return { ...post, publishedAt: date, updatedAt: post.updatedAt > date ? post.updatedAt : date }
+}
+
+/** Every post, including guides still waiting for their release date. */
+export const posts: Post[] = [
+  ...corePosts,
+  ...postsBatchA,
+  ...postsBatchB,
+  ...postsBatchC,
+].map(withReleaseDate)
+
+/** Posts that are live. Use this for anything that links. */
+export const livePosts = (): Post[] => posts.filter((p) => isReleased(`/blog/${p.slug}`))
 
 export type Audience = 'business' | 'event'
 
@@ -2134,11 +2151,16 @@ export function getPostBySlug(slug: string): Post | undefined {
   return posts.find((p) => p.slug === slug)
 }
 
+/** For links: undefined until the post is live. */
+export function getLivePostBySlug(slug: string): Post | undefined {
+  return livePosts().find((p) => p.slug === slug)
+}
+
 export const BUSINESS_CATEGORY = 'Business Placement'
 
 /** Posts about getting a machine placed for free in a business. */
 export function getBusinessPosts(): Post[] {
-  return byRecency(posts.filter((p) => p.category === BUSINESS_CATEGORY))
+  return byRecency(livePosts().filter((p) => p.category === BUSINESS_CATEGORY))
 }
 
 /**
@@ -2147,7 +2169,7 @@ export function getBusinessPosts(): Post[] {
  * post out of the blog index or the guide lists.
  */
 export function getEventPosts(): Post[] {
-  return byRecency(posts.filter((p) => p.category !== BUSINESS_CATEGORY))
+  return byRecency(livePosts().filter((p) => p.category !== BUSINESS_CATEGORY))
 }
 
 export function getPostsForAudience(audience: Audience): Post[] {
@@ -2172,9 +2194,9 @@ export function getRelatedPosts(slug: string, limit = 3): Post[] {
     if (p && p.slug !== slug && !picked.some((x) => x.slug === p.slug)) picked.push(p)
   }
 
-  post.related?.forEach((s) => add(getPostBySlug(s)))
+  post.related?.forEach((s) => add(getLivePostBySlug(s)))
   getPostsForAudience(audienceOf(post)).forEach(add)
-  byRecency(posts).forEach(add)
+  byRecency(livePosts()).forEach(add)
 
   return picked.slice(0, limit)
 }

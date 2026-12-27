@@ -9,6 +9,10 @@ import AttributionCapture from '@/components/AttributionCapture'
 const figtree = Figtree({ subsets: ['latin'], variable: '--font-body' })
 const baloo = Baloo_2({ subsets: ['latin'], variable: '--font-baloo', weight: ['700', '800'] })
 
+// Pages refresh themselves hourly, so links to a newly released page
+// (lib/releases.ts) appear on its day without a deploy.
+export const revalidate = 3600
+
 export const metadata: Metadata = {
   title: 'California Claw — Free Claw Machine Placement',
   description:

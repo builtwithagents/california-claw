@@ -4,10 +4,9 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowRight } from 'lucide-react'
 import { counties } from '@/lib/counties'
-import { getPostBySlug } from '@/lib/posts'
+import { getLivePostBySlug } from '@/lib/posts'
 import { clips, venuePhotos } from '@/lib/media'
 import { getVenueType, nearbyVenueTypes, sharedFaqs, venueHref, venueTypes } from '@/lib/venueTypes'
-import { hasRegionalNotes, regions, venueRegionHref } from '@/lib/venueRegions'
 import PageHero, { HeroLink } from '@/components/PageHero'
 import SectionHeading from '@/components/SectionHeading'
 import FaqList from '@/components/FaqList'
@@ -54,7 +53,7 @@ export default async function VenueTypePage({ params }: Props) {
   const faqs = [...venue.faqs, ...sharedFaqs(venue)]
 
   const guides = venue.guides.flatMap((s) => {
-    const post = getPostBySlug(s)
+    const post = getLivePostBySlug(s)
     return post ? [{ href: `/blog/${post.slug}`, title: post.title }] : []
   })
 
@@ -63,13 +62,6 @@ export default async function VenueTypePage({ params }: Props) {
     ...venue.counties.flatMap((s) => counties.filter((c) => c.slug === s)),
     ...counties.filter((c) => !venue.counties.includes(c.slug)),
   ].map((c) => ({ href: `/${c.slug}`, title: c.name, note: c.city }))
-
-  const regionRows = hasRegionalNotes(venue.slug)
-    ? regions.map((r) => ({
-        href: venueRegionHref(venue.slug, r.slug),
-        title: `${venue.name} in ${r.inSentence}`,
-      }))
-    : []
 
   const otherVenues = [
     ...nearbyVenueTypes(venue.slug, 6).map((v) => ({ href: venueHref(v), title: v.name, note: v.note })),
@@ -265,7 +257,7 @@ export default async function VenueTypePage({ params }: Props) {
         <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-14 lg:gap-16 items-start">
           <div>
             <SectionHeading as="h2" title="Where we place machines." className="mb-8" />
-            <LinkRows rows={[...regionRows, ...areaRows]} />
+            <LinkRows rows={areaRows} />
           </div>
           <div>
             <SectionHeading as="h2" title="Other businesses we serve." className="mb-8" />
