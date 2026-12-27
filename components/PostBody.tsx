@@ -1,10 +1,12 @@
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import type { PostBlock } from '@/lib/posts'
+import { isReleased } from '@/lib/releases'
 
 const INLINE_LINK = /\[([^\]]+)\]\(([^)]+)\)/g
 
-// Renders `[label](/href)` inside body copy as an internal link.
+// Renders `[label](/href)` inside body copy as an internal link, or as plain
+// text while the page it points to is waiting for its release date.
 function withLinks(text: string) {
   const parts: React.ReactNode[] = []
   let last = 0
@@ -14,13 +16,17 @@ function withLinks(text: string) {
   while ((match = INLINE_LINK.exec(text)) !== null) {
     if (match.index > last) parts.push(text.slice(last, match.index))
     parts.push(
-      <Link
-        key={`${match.index}-${match[2]}`}
-        href={match[2]}
-        className="font-semibold text-brand-navy underline decoration-brand-gold decoration-2 underline-offset-2 hover:decoration-4 transition-all"
-      >
-        {match[1]}
-      </Link>
+      isReleased(match[2]) ? (
+        <Link
+          key={`${match.index}-${match[2]}`}
+          href={match[2]}
+          className="font-semibold text-brand-navy underline decoration-brand-gold decoration-2 underline-offset-2 hover:decoration-4 transition-all"
+        >
+          {match[1]}
+        </Link>
+      ) : (
+        match[1]
+      )
     )
     last = match.index + match[0].length
   }

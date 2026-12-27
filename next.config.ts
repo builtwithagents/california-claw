@@ -24,6 +24,12 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // The region pages that were briefly under each business type.
+      {
+        source: '/free-claw-machine/:venue/:region(san-francisco-bay-area|san-diego)',
+        destination: '/free-claw-machine/:venue',
+        permanent: true,
+      },
       {
         source: '/blog/you-dont-need-to-buy-a-claw-machine',
         destination: '/blog/free-claw-machine-vs-buying-vs-renting',

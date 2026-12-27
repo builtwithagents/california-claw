@@ -1,4 +1,4 @@
-import { getVenueType, venueHref } from '@/lib/venueTypes'
+import { liveVenueTypes, venueHref } from '@/lib/venueTypes'
 
 /**
  * Maps a county page's venue card to the page written for that kind of
@@ -6,7 +6,7 @@ import { getVenueType, venueHref } from '@/lib/venueTypes'
  * useful rather than sitting there as inert copy.
  *
  * Venue-type landing pages (/free-claw-machine/<slug>) win first. Cards with
- * no landing page of their own fall back to the closest placement guide.
+ * no live landing page of their own fall back to the closest placement guide.
  * Venue types with neither (campuses, shopping centers, rec centers) stay
  * unlinked instead of all pointing at the same hub with the same anchor text.
  */
@@ -32,7 +32,7 @@ const venuePages: { match: RegExp; slug: string }[] = [
   { match: /salon/i, slug: 'salons' },
   { match: /apartment|clubhouse/i, slug: 'apartment-communities' },
   { match: /caf(e|é)|coffee/i, slug: 'coffee-shops' },
-  { match: /family/i, slug: 'family-restaurants' },
+  { match: /family|ice cream|frozen yogurt|froyo/i, slug: 'family-restaurants' },
 ]
 
 const venueGuides: { match: RegExp; href: string; label: string }[] = [
@@ -51,8 +51,9 @@ const venueGuides: { match: RegExp; href: string; label: string }[] = [
 export type VenueGuide = { href: string; label: string }
 
 export function getVenueGuide(title: string): VenueGuide | undefined {
-  const page = venuePages.find((v) => v.match.test(title))
-  const venue = page && getVenueType(page.slug)
+  const live = liveVenueTypes()
+  const page = venuePages.find((p) => p.match.test(title) && live.some((v) => v.slug === p.slug))
+  const venue = page && live.find((v) => v.slug === page.slug)
   if (venue) return { href: venueHref(venue), label: `Free machines for ${venue.plural}` }
 
   const hit = venueGuides.find((v) => v.match.test(title))

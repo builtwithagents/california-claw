@@ -1,4 +1,5 @@
 import type { VenuePhotoName } from '@/lib/media'
+import { isReleased } from '@/lib/releases'
 import { venuesBatchA } from '@/lib/venues/batch-a'
 import { venuesBatchB } from '@/lib/venues/batch-b'
 import { venuesBatchC } from '@/lib/venues/batch-c'
@@ -433,6 +434,7 @@ const coreVenueTypes: VenueType[] = [
   },
 ]
 
+/** Every kind of business, including pages still waiting for their release date. */
 export const venueTypes: VenueType[] = [
   ...coreVenueTypes,
   ...venuesBatchA,
@@ -473,7 +475,14 @@ export function getVenueType(slug: string): VenueType | undefined {
  */
 export function nearbyVenueTypes(slug: string, limit: number): VenueType[] {
   const i = venueTypes.findIndex((v) => v.slug === slug)
-  return [...venueTypes.slice(i + 1), ...venueTypes.slice(0, Math.max(i, 0))].slice(0, limit)
+  return [...venueTypes.slice(i + 1), ...venueTypes.slice(0, Math.max(i, 0))]
+    .filter(isVenueLive)
+    .slice(0, limit)
 }
 
 export const venueHref = (v: VenueType) => `/free-claw-machine/${v.slug}`
+
+const isVenueLive = (v: VenueType) => isReleased(venueHref(v))
+
+/** Kinds of business whose page is live. Use this for anything that links. */
+export const liveVenueTypes = (): VenueType[] => venueTypes.filter(isVenueLive)
